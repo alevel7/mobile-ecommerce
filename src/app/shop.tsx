@@ -85,7 +85,7 @@ export default function Shop(props: ShopProps) {
                             <View className="py-4">
                                 <ActivityIndicator size="small" color={COLORS.primary} />
                             </View>
-                        ) : null} 
+                        ) : undefined} 
                         ListEmptyComponent={
                             !loading && (
                                 <View className="flex-1 justify-center items-center mt-10">

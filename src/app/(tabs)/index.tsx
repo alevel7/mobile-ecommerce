@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, Image, Dimensions, Touchable, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, Image, Dimensions, TouchableOpacity, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "../../../components/header";
 import { BANNERS, dummyProducts } from "@/assets/assets";

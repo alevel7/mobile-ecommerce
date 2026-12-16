@@ -7,10 +7,12 @@ import { ScrollView, } from "react-native-gesture-handler";
 import { UserRound } from 'lucide-react-native';
 import { PROFILE_MENU } from "../../../constants";
 import { ScrollText, MapPin, Star, Settings, ChevronRight } from 'lucide-react-native';
+import { useAuth } from '@clerk/expo'
 
 export default function Profile() {
 
   const router = useRouter();
+  const { isLoaded, signOut } = useAuth()
 
   const { user } = { user: dummyUser }; // Replace with actual user data from context or props
 
@@ -18,7 +20,9 @@ export default function Profile() {
   const handleLogout = async() => {
     // Implement logout logic here
     console.log("User logged out");
-    // router.replace('/');
+    await signOut();
+    router.replace('/login');
+
   }
   return (
     <SafeAreaView className="flex-1 bg-gray-100" edges={['top']}>

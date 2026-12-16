@@ -1,4 +1,4 @@
-import { View, Image, Text, Touchable, TouchableOpacity } from "react-native";
+import { View, Image, Text, TouchableOpacity } from "react-native";
 import { CartItemProps, Product } from "../constants/types";
 import { CircleX, ShoppingCart, Plus } from 'lucide-react-native';
 import { COLORS } from "../constants";

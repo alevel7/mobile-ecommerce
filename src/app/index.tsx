@@ -1,9 +1,11 @@
 import { useAuth, useSignUp } from '@clerk/expo'
+import { useRouter } from 'expo-router';
 import { useState } from 'react'
-import { Button, StyleSheet, Text, TextInput, View } from 'react-native'
+import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import Toast from "react-native-toast-message";
 
 export default function MainScreen() {
+    const router = useRouter()
     const { isLoaded, isSignedIn } = useAuth()
     const { signUp } = useSignUp()
 
@@ -66,11 +68,7 @@ export default function MainScreen() {
     }
 
     if (isSignedIn) {
-        return (
-            <View style={styles.container}>
-                <Text>You're signed in</Text>
-            </View>
-        )
+        return router.replace('/(tabs)')
     }
 
     if (isVerifying) {
@@ -90,6 +88,9 @@ export default function MainScreen() {
 
     return (
         <View style={styles.container}>
+            <View>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', marginBottom: 20 }}>Sign Up</Text>
+            </View>
             <TextInput
                 style={styles.input}
                 autoCapitalize="none"
@@ -105,9 +106,17 @@ export default function MainScreen() {
                 secureTextEntry={true}
                 onChangeText={setPassword}
             />
-            <Button title="Sign up" onPress={handleSignUp} />
+            <TouchableOpacity onPress={handleSignUp} style={[styles.button, styles.signIn]}>
+                <Text style={{ color: 'white' }}>Sign Up</Text>
+            </TouchableOpacity>
             {/* Required for sign-up flows on Expo web. Clerk skips the browser CAPTCHA on iOS and Android */}
             <View nativeID="clerk-captcha" />
+            <View>
+                <Text>Already have an account?</Text>
+                <TouchableOpacity onPress={() => router.push('/login')} style={[styles.button, styles.signUp]}>
+                    <Text style={{ color: 'white' }}>Sign In</Text>
+                </TouchableOpacity>
+            </View>
         </View>
     )
 }
@@ -126,4 +135,20 @@ const styles = StyleSheet.create({
         padding: 12,
         fontSize: 16,
     },
+    button: {
+        shadowColor: '#000',
+        boxShadow: '0px 2px 4px gray',
+        padding: 10,
+        borderRadius: 10,
+        alignItems: 'center',
+    },
+    signIn: {
+        //background of red accent and text color of white
+        backgroundColor: '#EF4444',
+        color: 'white',
+    },
+    signUp: {
+        backgroundColor: '#000',
+        color: 'white',
+    }
 })
