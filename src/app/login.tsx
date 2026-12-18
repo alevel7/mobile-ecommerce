@@ -1,4 +1,4 @@
-import { useAuth, useSignIn, useSignUp } from '@clerk/expo'
+import { useAuth, useClerk, useSignIn, useSignUp } from '@clerk/expo'
 import { useRouter } from 'expo-router';
 import { useState } from 'react'
 import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
@@ -6,9 +6,10 @@ import Toast from "react-native-toast-message";
 
 export default function Login() {
     const router = useRouter()
-    const { isLoaded, isSignedIn } = useAuth()
     const { signIn } = useSignIn()
-
+    const { isLoaded } = useAuth()
+    const { isSignedIn } = useClerk()
+    
     const [emailAddress, setEmailAddress] = useState('')
     const [password, setPassword] = useState('')
     const [code, setCode] = useState('')
@@ -28,7 +29,8 @@ export default function Login() {
             });
             return
         }
-
+        console.log("Sign in successful")
+        return router.replace('/(tabs)')
         // const { error: sendError } = await signIn.emailCode.sendCode()
         // if (sendError) {
         //     // Handle the error in your app.
@@ -43,29 +45,29 @@ export default function Login() {
         // setIsVerifying(true)
     }
 
-    // const handleVerify = async () => {
-    //     const { error } = await signIn.emailCode.verifyCode({ code })
-    //     if (error) {
-    //         // Handle the error in your app.
-    //         Toast.show({
-    //             type: 'error',
-    //             text1: 'Verification Error',
-    //             text2: error.message,
-    //         });
-    //         return
-    //     }
+    const handleVerify = async () => {
+        const { error } = await signIn.emailCode.verifyCode({ code })
+        if (error) {
+            // Handle the error in your app.
+            Toast.show({
+                type: 'error',
+                text1: 'Verification Error',
+                text2: error.message,
+            });
+            return
+        }
 
-    //     const { error: finalizeError } = await signIn.finalize()
-    //     if (finalizeError) {
-    //         // Handle the error in your app.
-    //         Toast.show({
-    //             type: 'error',
-    //             text1: 'Finalization Error',
-    //             text2: finalizeError.message,
-    //         });
-    //         return
-    //     }
-    // }
+        const { error: finalizeError } = await signIn.finalize()
+        if (finalizeError) {
+            // Handle the error in your app.
+            Toast.show({
+                type: 'error',
+                text1: 'Finalization Error',
+                text2: finalizeError.message,
+            });
+            return
+        }
+    }
 
     if (!isLoaded) {
         return null
@@ -75,20 +77,20 @@ export default function Login() {
         return router.replace('/(tabs)')
     }
 
-    // if (isVerifying) {
-    //     return (
-    //         <View style={styles.container}>
-    //             <TextInput
-    //                 style={styles.input}
-    //                 value={code}
-    //                 placeholder="Enter your verification code"
-    //                 onChangeText={setCode}
-    //                 keyboardType="numeric"
-    //             />
-    //             <Button title="Verify" onPress={handleVerify} />
-    //         </View>
-    //     )
-    // }
+    if (isVerifying) {
+        return (
+            <View style={styles.container}>
+                <TextInput
+                    style={styles.input}
+                    value={code}
+                    placeholder="Enter your verification code"
+                    onChangeText={setCode}
+                    keyboardType="numeric"
+                />
+                <Button title="Verify" onPress={handleVerify} />
+            </View>
+        )
+    }
 
     return (
         <View style={styles.container}>

@@ -7,14 +7,14 @@ import { ScrollView, } from "react-native-gesture-handler";
 import { UserRound } from 'lucide-react-native';
 import { PROFILE_MENU } from "../../../constants";
 import { ScrollText, MapPin, Star, Settings, ChevronRight } from 'lucide-react-native';
-import { useAuth } from '@clerk/expo'
+import { useAuth, useClerk } from '@clerk/expo'
 
 export default function Profile() {
 
   const router = useRouter();
-  const { isLoaded, signOut } = useAuth()
+  const { isLoaded } = useAuth()
 
-  const { user } = { user: dummyUser }; // Replace with actual user data from context or props
+  const { user, signOut } = useClerk(); // Replace with actual user data from context or props
 
 
   const handleLogout = async() => {
@@ -53,8 +53,8 @@ export default function Profile() {
                     <Image source={{ uri: user.imageUrl }} className="w-24 h-24 border-2 border-white shadow-sm rounded-full" />
                   </View>
 
-                  <Text className="text-lg font-semibold">{user.name}</Text>
-                  <Text className="text-sm">{user.email}</Text>
+                  <Text className="text-lg font-semibold">{user.fullName}</Text>
+                  <Text className="text-sm">{user.emailAddresses.map(email => email.emailAddress).join(', ')}</Text>
 
                   {/* Admin panel button if user is admin */}
 
